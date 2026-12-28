@@ -47,6 +47,7 @@
       padding: 0 20px;
     }
 
+    /* Glass Navbar */
     header {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -60,25 +61,29 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
+      height: 68px;
+      gap: 10px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       color: #fff;
       font-weight: 800;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .brand-mark {
-      width: 34px; height: 34px;
-      border-radius: 9px;
+      width: 32px; height: 32px;
+      border-radius: 8px;
       background: linear-gradient(135deg, #2563EB, #0EA5E9);
       display: grid;
       place-items: center;
-      box-shadow: 0 0 20px var(--accent-glow);
+      box-shadow: 0 0 18px var(--accent-glow);
+      flex-shrink: 0;
     }
     .nav-links {
       display: flex;
@@ -97,17 +102,19 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
+      flex-shrink: 0;
     }
     .lang-btn {
       background: rgba(255,255,255,0.06);
       border: 1px solid var(--border-dark);
       color: #fff;
-      padding: 7px 14px;
+      padding: 7px 12px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.2s;
     }
     .lang-btn:hover { background: rgba(255,255,255,0.12); }
@@ -119,13 +126,14 @@
       gap: 8px;
       background: var(--accent);
       color: #fff;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 9px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
       border: none;
       cursor: pointer;
+      white-space: nowrap;
       box-shadow: 0 8px 20px -6px var(--accent-glow);
       transition: transform 0.2s, background 0.2s;
     }
@@ -134,10 +142,11 @@
       transform: translateY(-1px);
     }
 
+    /* Hero Section */
     .hero {
       background: var(--bg-dark);
       color: var(--text-light);
-      padding: 145px 0 95px;
+      padding: 140px 0 95px;
       position: relative;
       overflow: hidden;
     }
@@ -216,6 +225,7 @@
     }
     .btn-secondary:hover { background: rgba(255,255,255,0.12); }
 
+    /* Hero Metrics Panel */
     .hero-panel {
       background: var(--bg-card-dark);
       border: 1px solid var(--border-dark);
@@ -273,6 +283,7 @@
       color: #6EE7B7;
     }
 
+    /* Sections */
     section { padding: 88px 0; }
     .sec-head {
       text-align: center;
@@ -296,6 +307,7 @@
     }
     .sec-head p { color: var(--text-muted); font-size: 1.02rem; }
 
+    /* Architecture Grid */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -331,6 +343,7 @@
       font-size: 0.93rem;
     }
 
+    /* Live Showcases */
     .alt-bg { background: var(--bg-alt); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
     .showcase-card {
       background: #fff;
@@ -385,6 +398,7 @@
       gap: 4px;
     }
 
+    /* Interactive Configurator */
     .config-wrap {
       background: var(--bg-dark);
       color: #fff;
@@ -408,7 +422,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -449,6 +462,7 @@
       color: #CBD5E1;
     }
 
+    /* Footer */
     footer {
       background: #05080F;
       color: var(--text-muted-dark);
@@ -475,8 +489,15 @@
     @media (max-width: 900px) {
       .hero-grid, .grid-3, .config-wrap { grid-template-columns: 1fr; }
       .nav-links { display: none; }
-      .hero { padding-top: 115px; }
+      .hero { padding-top: 112px; }
       .config-wrap { padding: 26px; }
+      .container { padding: 0 14px; }
+      .nav-inner { height: 62px; gap: 6px; }
+      .brand { font-size: 1.02rem; gap: 7px; }
+      .brand-mark { width: 28px; height: 28px; border-radius: 7px; }
+      .nav-actions { gap: 6px; }
+      .lang-btn { padding: 6px 9px; font-size: 0.76rem; }
+      .nav-actions .btn-primary { padding: 7px 11px; font-size: 0.76rem; white-space: nowrap; }
     }
   </style>
 </head>
@@ -485,10 +506,10 @@
   <header>
     <div class="container nav-inner">
       <a href="#" class="brand">
-        <span class="brand-mark">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-        </span>
-        <span>TiqaPro<span style="color:#60A5FA;">.</span></span>
+        <div class="brand-mark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        <span>TiqaPro<span style="color:#60A5FA">.</span></span>
       </a>
 
       <nav class="nav-links">
@@ -499,7 +520,7 @@
 
       <div class="nav-actions">
         <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">العربية</button>
-        <a href="#configurator" class="btn-primary" data-i18n="nav_cta">Démarrer un projet</a>
+        <a href="#configurator" class="btn-primary" data-i18n="nav_cta">Démarrer</a>
       </div>
     </div>
   </header>
@@ -514,7 +535,7 @@
         <h1 data-i18n="hero_title">Des plateformes web <span>sur mesure</span> conçues pour convertir.</h1>
         <p data-i18n="hero_sub">TiqaPro Digital (المعقول ديجيتال) accompagne les entreprises, agences et commerces au Maroc avec des architectures ultra-rapides, un référencement Google optimisé et une intégration directe WhatsApp & QR.</p>
         <div class="hero-ctas">
-          <a href="#configurator" class="btn-primary" style="padding:13px 24px; font-size:0.96rem;" data-i18n="hero_btn1">Configurer mon site</a>
+          <a href="#configurator" class="btn-primary" style="padding: 13px 24px; font-size: 0.96rem;" data-i18n="hero_btn1">Configurer mon site</a>
           <a href="#showcases" class="btn-secondary" data-i18n="hero_btn2">Explorer nos plateformes</a>
         </div>
       </div>
@@ -522,7 +543,7 @@
       <div class="hero-panel">
         <div class="panel-header">
           <div class="dots"><span></span><span></span><span></span></div>
-          <span style="font-family:monospace; direction:ltr;">tiqapro.com • Edge Network</span>
+          <span>tiqapro.com • Edge Network</span>
         </div>
         <div class="metric-row">
           <div class="metric-box">
@@ -544,7 +565,7 @@
         </div>
         <div class="status-bar">
           <span data-i18n="m_status">Infrastructure Cloud Active • 0% Commission</span>
-          <strong style="direction:ltr;">ONLINE</strong>
+          <strong>ONLINE</strong>
         </div>
       </div>
     </div>
@@ -561,7 +582,7 @@
       <div class="grid-3">
         <div class="feature-card">
           <div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>
           </div>
           <h3 data-i18n="f1_t">Vitesse Edge Instantanée</h3>
           <p data-i18n="f1_d">Hébergement sur le réseau mondial Cloudflare sans bases de données lourdes. Vos clients accèdent à vos services instantanément.</p>
@@ -569,7 +590,7 @@
 
         <div class="feature-card">
           <div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           </div>
           <h3 data-i18n="f2_t">Indexation Google & Maps</h3>
           <p data-i18n="f2_d">Configuration complète de Google Search Console, Sitemap XML et liaison directe avec votre fiche Google Maps locale.</p>
@@ -577,7 +598,7 @@
 
         <div class="feature-card">
           <div class="icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
           </div>
           <h3 data-i18n="f3_t">Moteurs Interactifs & QR</h3>
           <p data-i18n="f3_d">Calculateurs de réservation, génération de documents PDF, cartes de visite QR haute définition et commandes directes WhatsApp.</p>
@@ -603,7 +624,7 @@
           </div>
           <div class="showcase-foot">
             <span class="domain-tag">info-maroc.tiqapro.com</span>
-            <a href="https://info-maroc.tiqapro.com" target="_blank" class="link-arrow" data-i18n="visit">Visiter →</a>
+            <a href="https://info-maroc.tiqapro.com/" target="_blank" class="link-arrow" data-i18n="visit">Visiter →</a>
           </div>
         </div>
 
@@ -626,7 +647,7 @@
             <p data-i18n="s3_d">Architectures dédiées pour agences de location de voitures, cabinets médicaux, immobilier et commerces avec domaine .COM dédié.</p>
           </div>
           <div class="showcase-foot">
-            <span class="domain-tag">*.tiqapro.com</span>
+            <span class="domain-tag">votre-marque.tiqapro.com</span>
             <a href="#configurator" class="link-arrow" data-i18n="order">Commander →</a>
           </div>
         </div>
@@ -639,46 +660,50 @@
       <div class="config-wrap">
         <div>
           <span class="sec-tag" style="color:#60A5FA;" data-i18n="cfg_tag">Simulateur Transparent</span>
-          <h2 style="font-size:1.9rem; font-weight:800; margin-bottom:10px;" data-i18n="cfg_title">Configurez votre solution digitale</h2>
-          <p style="color:var(--text-muted-dark); font-size:0.95rem;" data-i18n="cfg_sub">Sélectionnez la formule adaptée à votre activité. Paiement unique sans abonnement mensuel caché.</p>
+          <h2 style="font-size:1.95rem; font-weight:800; margin-bottom:10px;" data-i18n="cfg_title">Configurez votre solution digitale</h2>
+          <p style="color:#94A3B8; font-size:0.95rem;" data-i18n="cfg_sub">Sélectionnez la formule adaptée à votre activité. Paiement unique sans abonnement mensuel caché.</p>
 
-          <div class="config-options">
+          <div class="config-options" id="pkgList">
             <div class="opt-item active" onclick="selectPkg(this, 150, '24h', 'Inscription Annuaire Maroc (À vie)')">
               <div>
                 <div class="opt-title" data-i18n="p1_t">Présence Annuaire & GPS</div>
                 <div class="opt-desc" data-i18n="p1_d">Fiche officielle sur Guide Maroc + Bouton WhatsApp + Carte QR</div>
               </div>
-              <div class="opt-price" style="direction:ltr;">150 DH</div>
+              <div class="opt-price">150 DH</div>
             </div>
 
-            <div class="opt-item" onclick="selectPkg(this, 300, '24h - 48h', 'Site Vitrine Pro + Sous-domaine .tiqapro.com')">
+            <div class="opt-item" onclick="selectPkg(this, 300, '24h - 48h', 'Site Web Complet (.tiqapro.com) + Annuaire')">
               <div>
                 <div class="opt-title" data-i18n="p2_t">Site Vitrine Pro + Lien .COM</div>
                 <div class="opt-desc" data-i18n="p2_d">Site dédié (votre-nom.tiqapro.com) + Galerie + Google Maps + QR</div>
               </div>
-              <div class="opt-price" style="direction:ltr;">300 DH</div>
+              <div class="opt-price">300 DH</div>
             </div>
 
-            <div class="opt-item" onclick="selectPkg(this, 500, '48h', 'Pack Entreprise + Domaine .COM Indépendant')">
+            <div class="opt-item" onclick="selectPkg(this, 500, '48h', 'Plateforme Sur Mesure + Domaine .COM Indépendant')">
               <div>
                 <div class="opt-title" data-i18n="p3_t">Pack Entreprise & Domaine Privé</div>
                 <div class="opt-desc" data-i18n="p3_d">Votre propre nom de domaine (.com) + Moteur interactif + SEO Google</div>
               </div>
-              <div class="opt-price" style="direction:ltr;">500 DH</div>
+              <div class="opt-price">500 DH</div>
             </div>
           </div>
         </div>
 
         <div class="summary-box">
-          <div style="font-size:0.84rem; color:var(--text-muted-dark); font-weight:600;" data-i18n="sum_lbl">INVESTISSEMENT ESTIMÉ</div>
-          <div class="total-price" id="displayPrice" style="direction:ltr;">150 DH</div>
+          <div style="font-size:0.85rem; color:#94A3B8; font-weight:600;" data-i18n="sum_lbl">INVESTISSEMENT ESTIMÉ</div>
+          <div class="total-price" id="displayPrice">150 DH</div>
           <div class="delivery-est" id="displayTime">Livraison : 24h</div>
+
           <ul class="summary-list">
             <li data-i18n="inc_1">✓ Certificat de sécurité HTTPS / SSL inclus</li>
             <li data-i18n="inc_2">✓ Zéro commission sur vos clients et ventes</li>
             <li data-i18n="inc_3">✓ Support technique direct via WhatsApp</li>
           </ul>
-          <button class="btn-primary" style="width:100%; padding:14px; font-size:0.98rem;" onclick="sendWhatsAppOrder()" data-i18n="btn_wa">Valider sur WhatsApp</button>
+
+          <button class="btn-primary" style="width:100%; padding:14px; font-size:0.98rem;" onclick="sendWhatsAppOrder()" data-i18n="btn_wa">
+            Valider sur WhatsApp
+          </button>
         </div>
       </div>
     </div>
@@ -687,19 +712,26 @@
   <footer>
     <div class="container">
       <div class="footer-top">
-        <div style="max-width:360px;">
-          <div style="color:#fff; font-weight:800; font-size:1.15rem; margin-bottom:10px;">TiqaPro Digital • المعقول ديجيتال</div>
-          <p style="font-size:0.88rem;" data-i18n="foot_desc">Solutions web modernes, rapides et accessibles pour propulser les entreprises et commerces partout au Maroc.</p>
-        </div>
         <div>
-          <div style="color:#fff; font-weight:700; margin-bottom:10px; font-size:0.95rem;" data-i18n="foot_contact">Contact Direct</div>
-          <p style="font-size:0.9rem; margin-bottom:6px;">WhatsApp & Tel : <strong style="color:#fff;" dir="ltr">+212 600 044 893</strong></p>
-          <p style="font-size:0.85rem;">Agadir • Inezgane • Oulad Teima • Maroc</p>
+          <div class="brand" style="margin-bottom:12px;">
+            <div class="brand-mark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline></svg>
+            </div>
+            <span>TiqaPro Digital • المعقول ديجيتال</span>
+          </div>
+          <p style="max-width:380px; font-size:0.88rem;" data-i18n="foot_desc">Solutions web modernes, rapides et accessibles pour propulser les entreprises et commerces partout au Maroc.</p>
+        </div>
+
+        <div>
+          <div style="color:#fff; font-weight:700; margin-bottom:10px;" data-i18n="foot_contact">Contact Direct</div>
+          <div style="font-size:0.9rem; margin-bottom:6px;">WhatsApp & Tel : <span dir="ltr" style="color:#fff; font-weight:700;">+212 600 044 893</span></div>
+          <div style="font-size:0.85rem;">Agadir • Inezgane • Oulad Teima • Maroc</div>
         </div>
       </div>
+
       <div class="footer-bottom">
         <span>© 2026 TiqaPro Digital (المعقول ديجيتال). Tous droits réservés.</span>
-        <span style="direction:ltr;">tiqapro.com</span>
+        <span dir="ltr">tiqapro.com</span>
       </div>
     </div>
   </footer>
@@ -714,7 +746,7 @@
         nav_arch: "Architecture",
         nav_work: "Réalisations",
         nav_calc: "Simulateur & Tarifs",
-        nav_cta: "Démarrer un projet",
+        nav_cta: "Démarrer",
         hero_badge: "Ingénierie Web Haute Performance • Maroc",
         hero_title: "Des plateformes web <span>sur mesure</span> conçues pour convertir.",
         hero_sub: "TiqaPro Digital (المعقول ديجيتال) accompagne les entreprises, agences et commerces au Maroc avec des architectures ultra-rapides, un référencement Google optimisé et une intégration directe WhatsApp & QR.",
@@ -769,7 +801,7 @@
         nav_arch: "البنية التقنية",
         nav_work: "أعمالنا الحية",
         nav_calc: "حاسبة الباقات",
-        nav_cta: "ابدأ مشروعك",
+        nav_cta: "ابدأ الآن",
         hero_badge: "هندسة الويب عالية الأداء • المغرب",
         hero_title: "منصات ومواقع <span>مُصممة خصيصاً</span> لمضاعفة مبيعاتك.",
         hero_sub: "تواكب وكالة TiqaPro Digital (المعقول ديجيتال) الشركات، الوكالات، والتجار في المغرب ببنية تحتية فائقة السرعة، أرشفة احترافية في جوجل، وربط مباشر مع واتساب وبطاقات QR.",
@@ -809,7 +841,7 @@
         p1_t: "الظهور في الدليل وخرائط GPS",
         p1_d: "بطاقة رسمية في دليل المغرب + زر واتساب + بطاقة QR للطباعة",
         p2_t: "موقع متكامل + رابط .COM احترافي",
-        p2_d: "موقع خاص (votre-nom.tiqapro.com) + معرض صور + خرائط جوجل + QR",
+        p2_d: "موقع خاص (اسم-محلك.tiqapro.com) + معرض صور + خرائط جوجل + QR",
         p3_t: "باقة الشركات + دومين .COM مستقل",
         p3_d: "نطاق خاص باسمك وحدك (.com) + محرك حجز تفاعلي + أرشفة جوجل",
         sum_lbl: "التكلفة الإجمالية التقديرية",
